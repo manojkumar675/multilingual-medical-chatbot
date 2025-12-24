@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pandas
+geopy
+sentence-transformers
+torch
+deep-translator
+requests
+python-multipart
+gTTS
