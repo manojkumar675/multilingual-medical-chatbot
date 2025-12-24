@@ -1,17 +1,23 @@
 FROM python:3.10-slim
 
+# Create non-root user (HF requirement)
+RUN useradd -m -u 1000 user
+USER user
+
 WORKDIR /app
 
-# Install system deps
-RUN apt-get update && apt-get install -y gcc
+ENV PATH="/home/user/.local/bin:$PATH"
+ENV PORT=7860
 
-# Install python deps
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Copy requirements first (better caching)
+COPY --chown=user requirements.txt .
 
-# Copy backend code
-COPY . .
+RUN pip install --no-cache-dir --upgrade pip \
+ && pip install --no-cache-dir -r requirements.txt
 
-EXPOSE 8000
+# Copy everything including data/
+COPY --chown=user . /app
 
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+EXPOSE 7860
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "7860"]
