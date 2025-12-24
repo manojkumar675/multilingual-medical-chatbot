@@ -45,3 +45,6 @@ def speak(payload: dict):
     return {
         "audio_url": f"/audio/{filename}"
     }
+# ---------------- FRONTEND (React build) ----------------
+app.mount("/", StaticFiles(directory="static", html=True), name="static")
+
